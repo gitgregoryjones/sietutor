@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: dre-sie-tutor
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NUANCE_API_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: TUTOR_NAME
+        value: Dre
+      - key: NUANCE_PERSONA_ID
+        value: sam
